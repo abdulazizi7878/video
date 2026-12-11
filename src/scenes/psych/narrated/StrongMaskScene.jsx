@@ -74,7 +74,7 @@ export const StrongMaskScene = ({
             variant="amber-outline"
             pose="hugging-self"
             scale={1.12}
-            x={930}
+            x={908}
             y={825}
             opacity={echoOpacity}
             blinkOffset={3}
@@ -102,6 +102,8 @@ export const StrongMaskScene = ({
             y={b.y}
             tailDirection={b.tail}
             delay={b.delay}
+            fadeOutStart={b.fadeOutStart ?? null}
+            fadeOutDuration={8}
             fontSize={30}
             maxWidth={340}
           />
@@ -109,10 +111,10 @@ export const StrongMaskScene = ({
 
         {/* Quiet amber tag revealing what's underneath */}
         <AmberRibbon
-          text="NEVER COMPLAINS... ON THE OUTSIDE"
-          x={960}
-          y={540}
-          rotation={-2}
+          text="EXHAUSTED INSIDE"
+          x={920}
+          y={535}
+          rotation={-3}
           delay={config.innerEchoDelay + 10}
         />
       </AbsoluteFill>

@@ -73,7 +73,7 @@ export const HurtLessonScene = ({
           />
 
           {/* Thin-line wall rising between them */}
-          <BarrierWall x={445} y={324} height={210} delay={config.wallDelay} />
+          <BarrierWall x={445} y={324} height={185} delay={config.wallDelay} />
 
           {/* Secondary figure turning cold */}
           <Character
@@ -91,8 +91,8 @@ export const HurtLessonScene = ({
           <SpeechBubble
             text={config.askLine}
             variant="thought"
-            x={330}
-            y={150}
+            x={325}
+            y={170}
             tailDirection="bottom-left"
             delay={config.askDelay}
             fontSize={25}
@@ -104,8 +104,8 @@ export const HurtLessonScene = ({
           <SpeechBubble
             text={config.rejectLine}
             variant="external"
-            x={575}
-            y={150}
+            x={580}
+            y={170}
             tailDirection="bottom-right"
             delay={config.rejectDelay}
             fontSize={25}
