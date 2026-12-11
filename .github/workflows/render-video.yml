@@ -1,0 +1,55 @@
+name: Render Remotion Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: Composition ID to render
+        required: true
+        type: choice
+        default: StrongOneExplainer
+        options:
+          - StrongOneExplainer
+          - PsychologyExplainer
+          - MyComp
+      codec:
+        description: Output video codec
+        required: true
+        type: choice
+        default: h264
+        options:
+          - h264
+          - h265
+          - vp8
+
+jobs:
+  render:
+    name: Render ${{ inputs.composition }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+
+      - name: Render video
+        run: npx remotion render ${{ inputs.composition }} out/${{ inputs.composition }}.mp4 --codec=${{ inputs.codec }}
+
+      - name: Upload rendered MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.composition }}-video
+          path: out/${{ inputs.composition }}.mp4
+          retention-days: 14
