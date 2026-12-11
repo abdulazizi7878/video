@@ -1,15 +1,14 @@
 import React from 'react';
 import { Audio, staticFile, useCurrentFrame } from 'remotion';
 import { THEME } from '../styles/theme';
-import { GlowBackground } from '../components/GlowBackground';
-import { SplitScreenLayout } from '../components/SplitScreenLayout';
+import { SpatialPresenterLayout } from '../components/SpatialPresenterLayout';
+import { ProjectSoundTrack } from '../components/SoundEffects';
 import { HookScene } from '../scenes/HookScene';
 import { WebsiteScene } from '../scenes/WebsiteScene';
 import { MobileScene } from '../scenes/MobileScene';
 import { BackendScene } from '../scenes/BackendScene';
-import { VideoDesktopScene } from '../scenes/VideoDesktopScene';
-import { RevealScene } from '../scenes/RevealScene';
-import { EndingScene } from '../scenes/EndingScene';
+import { RemotionScene } from '../scenes/RemotionScene';
+import { DesktopOutroScene } from '../scenes/DesktopOutroScene';
 
 class SafeAudioErrorBoundary extends React.Component {
     constructor(props) {
@@ -37,7 +36,7 @@ const NarrationAudio = () => {
     return (
         <SafeAudioErrorBoundary>
             <Audio
-                src={staticFile('audio/narration.mp3')}
+                src={staticFile('audio/speaker.mp3')}
                 volume={1}
             />
         </SafeAudioErrorBoundary>
@@ -47,7 +46,7 @@ const NarrationAudio = () => {
 export const MainVideo = () => {
     const frame = useCurrentFrame();
 
-    // Scene-specific accent color orchestration
+    // Dynamic accent color across the 4080 frames (136.0s)
     let accentColor = THEME.colors.jsYellow;
     if (frame >= THEME.scenes.websites.start && frame < THEME.scenes.websites.end) {
         accentColor = THEME.colors.cyanAccent;
@@ -55,26 +54,34 @@ export const MainVideo = () => {
         accentColor = THEME.colors.emeraldAccent;
     } else if (frame >= THEME.scenes.backend.start && frame < THEME.scenes.backend.end) {
         accentColor = THEME.colors.nodeGreen;
-    } else if (frame >= THEME.scenes.videoDesktop.start && frame < THEME.scenes.videoDesktop.end) {
+    } else if (frame >= THEME.scenes.remotion.start && frame < THEME.scenes.remotion.end) {
         accentColor = THEME.colors.violetAccent;
-    } else if (frame >= THEME.scenes.reveal.start && frame < THEME.scenes.reveal.end) {
-        accentColor = THEME.colors.cyanAccent;
-    } else if (frame >= THEME.scenes.ending.start) {
+    } else if (frame >= THEME.scenes.desktopOutro.start) {
         accentColor = THEME.colors.jsYellow;
     }
 
-    // Technology Explainer Scenes (rendered inside the top section of SplitScreenLayout)
-    const topScenes = (
-        <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-            <GlowBackground accentColor={accentColor} />
-            <HookScene />
-            <WebsiteScene />
-            <MobileScene />
-            <BackendScene />
-            <VideoDesktopScene />
-            <RevealScene />
-            <EndingScene />
-        </div>
+    // Background Spatial Layer: Graphics that exist behind the presenter's body
+    const backgroundScenes = (
+        <>
+            <HookScene layer="background" />
+            <WebsiteScene layer="background" />
+            <MobileScene layer="background" />
+            <BackendScene layer="background" />
+            <RemotionScene layer="background" />
+            <DesktopOutroScene layer="background" />
+        </>
+    );
+
+    // Foreground Spatial Layer: 3D Graphics that float around, beside, and in front of the presenter
+    const foregroundScenes = (
+        <>
+            <HookScene layer="foreground" />
+            <WebsiteScene layer="foreground" />
+            <MobileScene layer="foreground" />
+            <BackendScene layer="foreground" />
+            <RemotionScene layer="foreground" />
+            <DesktopOutroScene layer="foreground" />
+        </>
     );
 
     return (
@@ -83,14 +90,16 @@ export const MainVideo = () => {
                 position: 'relative',
                 width: '100%',
                 height: '100%',
-                backgroundColor: THEME.colors.bgPrimary,
+                backgroundColor: '#07080C',
                 overflow: 'hidden',
             }}
         >
             <NarrationAudio />
-            <SplitScreenLayout
-                topContent={topScenes}
+            <ProjectSoundTrack />
+            <SpatialPresenterLayout
                 accentColor={accentColor}
+                backgroundContent={backgroundScenes}
+                foregroundContent={foregroundScenes}
             />
         </div>
     );

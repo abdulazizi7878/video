@@ -1,47 +1,51 @@
 import { THEME } from './theme';
 
 export const LAYOUT = {
-    // Global split ratio: percentage of total vertical height (1920px) allocated to the top section.
-    // e.g. 0.50 = 50/50 split (960px / 960px)
-    //      0.52 = 52/48 split (998px / 922px) [Recommended default for optimal social video framing]
-    //      0.55 = 55/45 split (1056px / 864px)
-    splitRatio: 0.52,
-
-    // Top Section (Tech Explainer Scenes) configuration
-    topSection: {
-        // Natural target design height that scenes were authored for
-        referenceHeight: 1000,
-        // When true, SplitScreenLayout automatically scales scenes proportionally
-        // to fit whatever splitRatio is set, eliminating the need to adjust individual scenes.
-        autoScale: true,
-        // Maximum allowed scale factor to avoid excessive upscaling
-        maxScale: 1.0,
+    // Mode: Full-frame cinematic spatial presenter (no split screen)
+    mode: 'spatial-presenter',
+    
+    // Canvas dimensions (Full vertical 9:16)
+    canvas: {
+        width: 1080,
+        height: 1920,
+        perspective: 1200,
+        perspectiveOrigin: '50% 45%',
     },
 
-    // Bottom Section (Camera / Speaker Video) configuration
-    bottomSection: {
-        // Path to camera video file inside public/ (e.g. public/camera/speaker.mp4)
+    // Presenter camera footage settings
+    presenter: {
         videoSrc: 'camera/speaker.mp4',
-        // Speaker metadata displayed on the lower-third overlay
-        speaker: {
-            name: 'Alex Rivers',
-            title: 'Full-Stack Developer',
-            handle: '@alexrivers.dev',
-            showOverlay: true,
+        fullFrame: true,
+        fit: 'cover',
+        // Studio cinematic color grading
+        grading: {
+            contrast: 1.04,
+            brightness: 1.02,
+            saturate: 1.05,
         },
-        // Visual styling for camera viewport
-        hud: {
-            showRecIndicator: true,
-            showAudioMeter: true,
-            showViewfinderBrackets: true,
+        // Spatial anchor coordinates (derived from camera framing)
+        anchors: {
+            overhead: { x: 540, y: 220 },      // Prime space above head
+            leftFlank: { x: 260, y: 640 },     // Space to the left of cheek / shoulder
+            rightFlank: { x: 820, y: 640 },    // Space to the right of cheek / shoulder
+            lowerLeft: { x: 220, y: 1100 },    // Beside lower torso
+            lowerRight: { x: 860, y: 1100 },   // Beside lower torso
+        },
+        // Depth planes in 3D z-space (in pixels)
+        depthPlanes: {
+            deepBackground: -400,
+            behindPresenter: -160,
+            presenterPlane: 0,
+            foreMidground: 120,
+            foreClose: 280,
         },
     },
 
-    // Divider Line between Top and Bottom sections
-    divider: {
-        thickness: 3,
-        glow: true,
-        showCenterPill: true,
-        pillLabel: 'JAVASCRIPT // CAM FEED',
+    // Atmospheric lighting & lens effects
+    atmosphere: {
+        enableGlow: true,
+        enableVignette: true,
+        enableLensGlint: true,
+        enableParallax: true,
     },
 };

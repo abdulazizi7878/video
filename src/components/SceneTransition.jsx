@@ -6,6 +6,7 @@ export const SceneTransition = ({
     startFrame,
     endFrame,
     fadeFrames = 12,
+    style = {},
 }) => {
     const frame = useCurrentFrame();
     const { fps } = useVideoConfig();
@@ -46,12 +47,9 @@ export const SceneTransition = ({
                 inset: 0,
                 opacity: Math.min(entranceOpacity, exitOpacity),
                 transform: `scale(${currentScale})`,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '24px 48px 20px 48px',
-                boxSizing: 'border-box',
+                transformStyle: 'preserve-3d',
+                pointerEvents: 'none',
+                ...style,
             }}
         >
             {children}

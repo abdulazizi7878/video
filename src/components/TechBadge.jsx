@@ -45,7 +45,7 @@ export const TechIcon = ({ name, size = 28, color }) => {
                         <circle cx="90" cy="90" r="90" fill="black" />
                     </mask>
                     <g mask="url(#mask0)">
-                        <circle cx="90" cy="90" r="90" fill="#000000" stroke="rgba(255,255,255,0.3)" strokeWidth="6" />
+                        <circle cx="90" cy="90" r="90" fill="#0F172A" stroke="rgba(15,23,42,0.15)" strokeWidth="6" />
                         <path
                             d="M149.508 157.086L69.6055 54H54V125.97H66.8249V69.9572L139.799 164.717C143.208 162.378 146.452 159.824 149.508 157.086Z"
                             fill="url(#paint0_linear)"
@@ -75,7 +75,7 @@ export const TechIcon = ({ name, size = 28, color }) => {
                 <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
                     <path
                         d="M12 2L3 7.2v10.4L12 22.8l9-5.2V7.2L12 2z"
-                        fill="rgba(34, 197, 94, 0.15)"
+                        fill="rgba(22, 163, 74, 0.12)"
                         stroke={color || THEME.colors.nodeGreen}
                         strokeWidth="1.8"
                     />
@@ -96,7 +96,7 @@ export const TechIcon = ({ name, size = 28, color }) => {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        boxShadow: '0 0 16px rgba(0, 210, 255, 0.4)',
+                        boxShadow: '0 4px 15px rgba(0, 210, 255, 0.35)',
                     }}
                 >
                     <svg width={size * 0.55} height={size * 0.55} viewBox="0 0 24 24" fill="white">
@@ -106,7 +106,7 @@ export const TechIcon = ({ name, size = 28, color }) => {
             );
         case 'electron':
             return (
-                <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color || THEME.colors.violetAccent} strokeWidth="1.5">
+                <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color || THEME.colors.violetAccent} strokeWidth="1.6">
                     <circle cx="12" cy="12" r="2.5" fill={color || THEME.colors.violetAccent} stroke="none" />
                     <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)" />
                     <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)" />
@@ -115,7 +115,7 @@ export const TechIcon = ({ name, size = 28, color }) => {
             );
         case 'apple':
             return (
-                <svg width={size} height={size} viewBox="0 0 24 24" fill={color || '#FFFFFF'}>
+                <svg width={size} height={size} viewBox="0 0 24 24" fill={color || THEME.colors.textPrimary}>
                     <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.93-2.85-.9.04-1.99.6-2.63 1.35-.57.66-1.06 1.73-.93 2.76 1 .08 2.02-.51 2.63-1.26z" />
                 </svg>
             );
@@ -179,10 +179,9 @@ export const TechBadge = ({
                 gap: 12,
                 padding: `${padY}px ${padX}px`,
                 borderRadius: 999,
-                backgroundColor: 'rgba(17, 23, 38, 0.85)',
-                border: `1.5px solid ${color}88`,
-                backdropFilter: 'blur(12px)',
-                boxShadow: `0 8px 30px rgba(0, 0, 0, 0.45), 0 0 20px ${color}26`,
+                backgroundColor: '#FFFFFF',
+                border: `1.5px solid ${color}44`,
+                boxShadow: '0 4px 15px rgba(15, 23, 42, 0.05)',
                 ...style,
             }}
         >
